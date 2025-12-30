@@ -15,8 +15,8 @@ class IngestionManager:
         self.cohere = CohereClient()
         self.qdrant = QdrantService()
 
-    async def run_ingestion(self, sitemap_url: str, force: bool = False):
-        print(f"Starting ingestion from {sitemap_url}")
+    async def run_ingestion(self, sitemap_url: str, force: bool = False, whitelist_pattern: str = "/docs/"):
+        print(f"Starting ingestion from {sitemap_url} with whitelist '{whitelist_pattern}'")
 
         # 1. Init resources
         await Database.connect()
@@ -24,7 +24,7 @@ class IngestionManager:
 
         try:
             # 2. Fetch Sitemap
-            urls = fetch_sitemap(sitemap_url)
+            urls = fetch_sitemap(sitemap_url, whitelist_pattern)
             print(f"Found {len(urls)} URLs in sitemap.")
 
             for url in urls:

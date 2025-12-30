@@ -10,7 +10,7 @@
 2. **Run Ingestion**:
    - Execute the CLI script:
      ```bash
-     uv run python scripts/ingest-content.py --url https://physical-ai.vercel.app/sitemap.xml
+     uv run python scripts/ingest-content.py --url https://physical-ai-hira.vercel.app/sitemap.xml
      ```
    OR checks default config if no URL provided.
 

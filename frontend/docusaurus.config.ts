@@ -8,7 +8,7 @@ const config: Config = {
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
-  url: process.env.SITE_URL || 'https://physical-ai.vercel.app',
+  url: process.env.SITE_URL || 'https://physical-ai-hira.vercel.app',
   baseUrl: '/',
 
   organizationName: 'Hira-Mohammad', // Usually your GitHub org/user name.

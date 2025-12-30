@@ -85,7 +85,7 @@ project-root/
 ### 2.3 Content Source & Ingestion Strategy
 
 **Primary Content Source**:
-- URL: https://physical-ai.vercel.app/sitemap.xml
+- URL: https://physical-ai-hira.vercel.app/sitemap.xml
 - Source Type: Deployed Docusaurus site (Physical AI & Humanoid Robotics textbook)
 
 **Ingestion Workflow**:
@@ -569,7 +569,7 @@ npm start
 
 # Manual Qdrant Ingestion
 cd backend
-uv run python scripts/ingest_content.py --source-url https://physical-ai.vercel.app/sitemap.xml
+uv run python scripts/ingest_content.py --source-url https://physical-ai-hira.vercel.app/sitemap.xml
 ```
 
 ### Production Deployment (NO DOCKER)
@@ -652,7 +652,7 @@ uv pip list            # List installed packages
 - `BETTER_AUTH_SECRET` (auth encryption - future phase)
 
 ### Content Source
-- Sitemap: https://physical-ai.vercel.app/sitemap.xml
+- Sitemap: https://physical-ai-hira.vercel.app/sitemap.xml
 - Ingestion: Manual CLI + auto-detection of changes
 
 ### Useful Links

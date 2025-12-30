@@ -6,7 +6,7 @@ from services.ingest.manager import IngestionManager
 router = APIRouter()
 
 class IngestRequest(BaseModel):
-    url: HttpUrl = "https://physical-ai.vercel.app/sitemap.xml"
+    url: HttpUrl = "https://physical-ai-hira.vercel.app/sitemap.xml"
     force: bool = False
 
 @router.post("/ingest", summary="Trigger Qdrant Ingestion")

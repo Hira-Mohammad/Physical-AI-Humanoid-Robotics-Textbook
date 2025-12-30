@@ -43,7 +43,7 @@ GEMINI_API_KEY="AI..."
 GEMINI_MODEL="gemini-2.5-flash"
 
 # Ingestion Configuration
-SITEMAP_URL="https://physical-ai.vercel.app/sitemap.xml"
+SITEMAP_URL="https://physical-ai-hira.vercel.app/sitemap.xml"
 
 # Qdrant Vector DB
 QDRANT_URL="https://your-qdrant-instance.cloud.qdrant.io"
@@ -81,6 +81,8 @@ Use `--force` to strict re-ingest even if the database marks content as unchange
 
 ```bash
 uv run -m scripts.ingest-content --force
+
+$env:PYTHONPATH="."; uv run python scripts/ingest-content.py --url https://physical-ai-hira.vercel.app/sitemap.xml --whitelist /docs/
 ```
 
 **Options:**
