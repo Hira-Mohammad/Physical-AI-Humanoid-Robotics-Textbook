@@ -1,0 +1,223 @@
+.timelineSection {
+  padding: 6rem 0;
+  background: var(--hira-cream);
+  position: relative;
+}
+
+[data-theme='dark'] .timelineSection {
+  background: #251D29;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--hira-text-dark);
+}
+
+.header p {
+  color: var(--ifm-font-color-base);
+  opacity: 0.8;
+}
+
+.timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Continuous Lines - Perfectly Centered in 80px Column */
+.lineTrack, .lineProgress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px; /* Exact center of 80px marker */
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+}
+
+/* Base Track */
+.lineTrack {
+  background: rgba(0,0,0,0.1); /* More visible */
+  height: 100%;
+}
+
+[data-theme='dark'] .lineTrack {
+  background: rgba(255,255,255,0.1);
+}
+
+/* Progress Bar */
+.lineProgress {
+  background: linear-gradient(180deg, var(--hira-gold) 0%, var(--hira-lavender) 100%);
+  height: 0;
+  transition: height 0.1s linear;
+  box-shadow: 0 0 15px rgba(212, 165, 255, 0.4);
+}
+
+.timelineItem {
+  display: flex;
+  gap: 1.5rem; /* Space between marker and content */
+  padding-bottom: 2rem;
+  position: relative;
+  transition: opacity 0.5s ease;
+  opacity: 0.4;
+}
+
+.timelineItem.active {
+  opacity: 1;
+}
+
+/* Fixed Width Marker Column */
+.marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 80px; /* Fixed width prevents misalignment */
+  padding-top: 1.8rem; /* Align dot with content header */
+  position: relative;
+  z-index: 2;
+}
+
+/* Override legacy */
+.line { display: none; }
+
+/* Premium Solid Dot */
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--hira-text-dark); /* Dark inactive state */
+  border: 4px solid var(--hira-cream); /* Mask the line behind */
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+[data-theme='dark'] .dot {
+  background: #3A3040;
+  border-color: #251D29;
+}
+
+/* Active State - Turn to Gold */
+.active .dot {
+  background: var(--hira-gold);
+  border-color: var(--hira-cream);
+  box-shadow: 0 0 0 4px rgba(230, 194, 0, 0.3); /* Premium glow ring */
+  transform: scale(1.4);
+}
+
+[data-theme='dark'] .active .dot {
+  border-color: #251D29;
+}
+
+.content {
+  background: var(--hira-white);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: var(--soft-shadow);
+  flex-grow: 1;
+  border: 1px solid rgba(0,0,0,0.03);
+  transition: transform 0.3s ease;
+}
+
+[data-theme='dark'] .content {
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.05);
+}
+
+.timelineItem:hover .content {
+  transform: translateY(-5px);
+  box-shadow: var(--elegant-shadow);
+}
+
+.iconWrapper {
+  display: inline-flex;
+  padding: 10px;
+  background: var(--ifm-color-primary-lightest);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+[data-theme='dark'] .iconWrapper {
+  background: rgba(212, 165, 255, 0.1);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  color: var(--ifm-color-primary);
+}
+
+.content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--hira-text-dark);
+}
+
+.content p {
+  color: var(--ifm-font-color-base);
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ifm-color-primary-dark);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .timelineSection {
+    padding: 4rem 1rem;
+  }
+
+  .header h2 {
+    font-size: 2rem;
+  }
+
+  /* Compress timeline for mobile, keeping the line */
+  .timelineItem {
+    gap: 1rem;
+    padding-bottom: 2rem;
+  }
+
+  .marker {
+    min-width: 40px;
+  }
+
+  .lineTrack, .lineProgress {
+    left: 20px; /* Center of 40px */
+  }
+
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-width: 3px;
+  }
+
+  .active .dot {
+    transform: scale(1.2);
+  }
+
+  .content {
+    padding: 1.25rem;
+  }
+
+  .content h3 {
+    font-size: 1.25rem;
+  }
+}

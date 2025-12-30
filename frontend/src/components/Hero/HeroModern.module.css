@@ -1,0 +1,211 @@
+.heroWrapper {
+  padding: 8rem 0;
+  background: linear-gradient(180deg, var(--hira-cream) 0%, #FFFFFF 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+[data-theme='dark'] .heroWrapper {
+  background: linear-gradient(180deg, #2D2430 0%, #251D29 100%);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (max-width: 996px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 3rem;
+  }
+}
+
+/* Typography */
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgba(212, 165, 255, 0.15);
+  color: var(--ifm-color-primary-dark);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  line-height: 1.1;
+  color: var(--hira-text-dark);
+  margin-bottom: 1.5rem;
+}
+
+.highlight {
+  background: linear-gradient(120deg, var(--ifm-color-primary-dark), var(--hira-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--ifm-font-color-base);
+  margin-bottom: 2.5rem;
+  opacity: 0.9;
+}
+
+/* Buttons */
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+}
+
+@media (max-width: 996px) {
+  .buttonGroup {
+    justify-content: center;
+  }
+}
+
+.githubButton {
+  border-color: var(--ifm-color-primary-dark) !important;
+  color: var(--ifm-color-primary-dark) !important;
+}
+
+/* Visuals */
+.heroVisual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.glassCard {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 450px;
+  transform: rotateY(-5deg) rotateX(5deg);
+  transition: transform 0.5s ease;
+  z-index: 2;
+  position: relative;
+}
+
+.glassCard:hover {
+  transform: rotateY(0) rotateX(0);
+}
+
+.cardHeader {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #E0E0E0;
+}
+.dot:nth-child(1) { background: #FFB7C5; } /* Pink */
+.dot:nth-child(2) { background: #FDE047; } /* Yellow */
+.dot:nth-child(3) { background: #86EFAC; } /* Green */
+
+.codeBlock {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+[data-theme='dark'] .codeBlock {
+  color: #ccc;
+}
+[data-theme='dark'] .glassCard {
+  background: rgba(20, 20, 20, 0.6);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.comment { color: #888; font-style: italic; }
+.keyword { color: #D4A5FF; font-weight: bold; }
+.class { color: #FFB7C5; }
+.method { color: #7DD3FC; }
+.return { color: #FCA5A5; }
+
+/* Background Blobs */
+.blobWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.1s ease-out; /* Smooth out mouse movement */
+}
+
+.blob1, .blob2 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+}
+
+[data-theme='dark'] .blob1, [data-theme='dark'] .blob2 {
+  mix-blend-mode: screen;
+  opacity: 0.3;
+}
+
+.blob1 {
+  width: 300px;
+  height: 300px;
+  background: var(--hira-lavender);
+  top: -50px;
+  right: -50px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.blob2 {
+  width: 250px;
+  height: 250px;
+  background: var(--hira-pink);
+  bottom: -50px;
+  left: -20px;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(20px, 30px); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (max-width: 768px) {
+  .heroWrapper {
+    padding: 4rem 0 2rem 0;
+  }
+
+  .title {
+    font-size: 2.8rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .heroVisual {
+    margin-top: 2rem;
+  }
+}

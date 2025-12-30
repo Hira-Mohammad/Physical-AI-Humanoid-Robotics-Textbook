@@ -1,0 +1,299 @@
+/* --- THE PRISM: High-End Glassmorphism System --- */
+
+/* 1. Tokens & Variables */
+.prismScope {
+  /* Metrics */
+  --glass-radius: 24px;
+  --glass-border-width: 1px;
+  --transition-speed: 0.4s;
+
+  /* Colors - Light Mode (Default) */
+  --prism-bg: rgba(255, 255, 255, 0.65);
+  --prism-border: rgba(255, 255, 255, 0.4);
+  --prism-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+  --prism-glow: 0 0 40px rgba(212, 165, 255, 0.2);
+
+  --text-main: #2E1F39;
+  --text-muted: rgba(46, 31, 57, 0.6);
+  --input-bg: rgba(255, 255, 255, 0.5);
+  --input-border: rgba(0, 0, 0, 0.05);
+
+  --accent-gradient: linear-gradient(135deg, #FFC4D6 0%, #D4A5FF 100%);
+  --accent-glow: 0 4px 15px rgba(212, 165, 255, 0.4);
+}
+
+[data-theme='dark'] .prismScope {
+  /* Colors - Dark Mode */
+  --prism-bg: rgba(30, 25, 35, 0.6);
+  --prism-border: rgba(255, 255, 255, 0.08);
+  --prism-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --prism-glow: 0 0 50px rgba(212, 165, 255, 0.1);
+
+  --text-main: #FFFFFF;
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --input-bg: rgba(0, 0, 0, 0.2);
+  --input-border: rgba(255, 255, 255, 0.1);
+}
+
+/* 2. Layout & Container */
+.pageContainer {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* The Prism: Floating Glass Artifact */
+.prismContainer {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--prism-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: var(--glass-border-width) solid var(--prism-border);
+  border-radius: var(--glass-radius);
+  padding: 3rem;
+  box-shadow: var(--prism-shadow), var(--prism-glow);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* Wide Mode for Questionnaire */
+.prismWide {
+  max-width: 800px;
+}
+
+/* 3. Typography & Elements */
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* 4. Form Controls */
+.formGroup {
+  margin-bottom: 1.25rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+  margin-left: 0.2rem;
+}
+
+.input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input:focus {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #D4A5FF;
+  box-shadow: 0 0 0 4px rgba(212, 165, 255, 0.15);
+}
+
+[data-theme='dark'] .input:focus {
+  background: rgba(40, 35, 45, 0.8);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Primary Action Button */
+.prismButton {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent-gradient);
+  color: #2E1F39;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: var(--accent-glow);
+  position: relative;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.prismButton:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.05);
+  box-shadow: 0 8px 25px rgba(212, 165, 255, 0.5);
+}
+
+.prismButton:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Secondary / Toggle Actions */
+.toggleRow {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.toggleLink {
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.2s;
+  padding: 0.5rem;
+}
+
+.toggleLink:hover {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-decoration-color: #D4A5FF;
+  text-decoration-thickness: 2px;
+}
+
+/* 5. Interactive Cards (Questionnaire) */
+.gridParams {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.paramCard {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  padding: 1rem;
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70px;
+}
+
+.paramCard:hover {
+  background: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+  border-color: #FFC4D6;
+}
+
+[data-theme='dark'] .paramCard:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.paramCardActive {
+  background: linear-gradient(135deg, rgba(255, 196, 214, 0.2), rgba(212, 165, 255, 0.2)) !important;
+  border-color: #D4A5FF !important;
+  color: var(--text-main) !important;
+  box-shadow: inset 0 0 0 1px #D4A5FF;
+  font-weight: 600;
+}
+
+/* Progress Micro-interaction */
+.stepIndicator {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.stepDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--input-border);
+  transition: all 0.3s ease;
+}
+
+.stepDotActive {
+  background: #D4A5FF;
+  transform: scale(1.4);
+  box-shadow: 0 0 10px rgba(212, 165, 255, 0.6);
+}
+
+/* Background Blobs (Parallax) */
+.blobLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb1 {
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, #D4A5FF 0%, transparent 60%);
+  opacity: 0.2;
+  filter: blur(80px);
+  mix-blend-mode: multiply;
+  animation: floatOrb 12s ease-in-out infinite;
+}
+
+.orb2 {
+  position: absolute;
+  bottom: -10%;
+  left: -10%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, #FFC4D6 0%, transparent 60%);
+  opacity: 0.2;
+  filter: blur(80px);
+  mix-blend-mode: multiply;
+  animation: floatOrb 15s ease-in-out infinite reverse;
+}
+
+[data-theme='dark'] .orb1, [data-theme='dark'] .orb2 {
+  mix-blend-mode: screen;
+  opacity: 0.15;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(30px, 50px); }
+  100% { transform: translate(0, 0); }
+}

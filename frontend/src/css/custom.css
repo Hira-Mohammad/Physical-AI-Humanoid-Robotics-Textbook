@@ -1,0 +1,502 @@
+/**
+ * Hira Mohammad - Soft Pastels Theme
+ * Replaces the original dark/cyber aesthetic with a light, airy, elegant design.
+ */
+
+/* LIVE IMPORT: Inter (Modern UI) & Playfair Display (Headings - Elegant) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  /* Brand Colors - Soft Pastels */
+  --ifm-color-primary: #D4A5FF; /* Soft Mauve */
+  --ifm-color-primary-dark: #b88ce0;
+  --ifm-color-primary-darker: #aa81cf;
+  --ifm-color-primary-darkest: #8c6ab0;
+  --ifm-color-primary-light: #e6c4ff;
+  --ifm-color-primary-lighter: #edd4ff;
+  --ifm-color-primary-lightest: #f7ebff;
+
+  /* Custom Palette */
+  --hira-pink: #FFC4D6; /* Soft Rose */
+  --hira-lavender: #D4A5FF;
+  --hira-gold: #FDE047; /* Soft Lemon Yellow (Was Orange) */
+  --hira-cream: #FFFAF0; /* Floral White */
+  --hira-text-dark: #4A3B52; /* Deep Slate Purple */
+  --hira-white: #FFFFFF;
+
+  /* Typography */
+  --ifm-font-family-base: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Responsive Typography Base */
+  --ifm-font-size-base: 16px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --ifm-font-size-base: 15px; /* Slightly smaller text on mobile */
+    --ifm-h1-font-size: 2.5rem; /* Scale down massive hero titles */
+    --ifm-global-radius: 12px;
+  }
+}
+
+:root {
+  --ifm-heading-font-family: 'Playfair Display', serif;
+  --ifm-heading-color: var(--hira-text-dark);
+  --ifm-font-color-base: #5A4E61;
+
+  /* UI Tokens */
+  --ifm-background-color: var(--hira-cream);
+  --ifm-background-surface-color: var(--hira-white);
+  --ifm-navbar-background-color: rgba(255, 255, 255, 0.95);
+  --ifm-navbar-link-color: var(--hira-text-dark);
+  --ifm-link-color: var(--ifm-color-primary-dark);
+
+  /* Shadows */
+  --soft-shadow: 0 4px 24px rgba(212, 165, 255, 0.15);
+  --elegant-shadow: 0 12px 48px rgba(74, 59, 82, 0.08);
+
+  /* Border Radius */
+  --ifm-global-radius: 16px;
+  --ifm-card-border-radius: 20px;
+  --ifm-button-border-radius: 50px;
+}
+
+/* Dark Mode Overrides - Elegant & Deep (NOT Black) */
+[data-theme='dark'] {
+  --ifm-color-primary: #D4A5FF;
+  --ifm-color-primary-dark: #b88ce0;
+
+  /* Backgrounds: Deep Plum/Slate, NOT Black */
+  --ifm-background-color: #2D2430;
+  --ifm-background-surface-color: #3A3040;
+  --ifm-navbar-background-color: rgba(45, 36, 48, 0.95);
+
+  --ifm-font-color-base: #E8E1ED;
+  --ifm-heading-color: #F7EBFF;
+
+  --hira-text-dark: #F7EBFF;
+  --soft-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* --- GLOBAL POLISH --- */
+
+/* 1. Grain Texture Overlay - Removed based on user feedback */
+/* body::before was here */
+
+/* 2. Scroll Animation Utilities */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, visibility;
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* --- COMPONENTS --- */
+
+/* Navbar */
+.navbar {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+  border: none;
+}
+
+.navbar__brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(180deg, var(--hira-cream) 0%, #FFFFFF 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme='dark'] .hero {
+  background: linear-gradient(180deg, #2D2430 0%, #251D29 100%);
+}
+
+.hero__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--hira-text-dark) 0%, var(--ifm-color-primary-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme='dark'] .hero__title {
+  background: linear-gradient(135deg, #FFFFFF 0%, #D4A5FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Pastel Blobs (Aurora replacement) */
+.hero::before, .hero::after {
+  content: '';
+  position: absolute;
+  filter: blur(80px);
+  opacity: 0.6;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero::before {
+  top: -20%;
+  left: -10%;
+  width: 50vw;
+  height: 50vh;
+  background: radial-gradient(circle, var(--hira-lavender) 0%, transparent 70%);
+  opacity: 0.2;
+}
+
+.hero::after {
+  bottom: -20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vh;
+  background: radial-gradient(circle, var(--hira-pink) 0%, transparent 70%);
+  opacity: 0.15;
+}
+
+[data-theme='dark'] .hero::before { opacity: 0.1; }
+[data-theme='dark'] .hero::after { opacity: 0.1; }
+
+/* Force dark text in hero--primary for light mode */
+.hero--primary {
+  --ifm-hero-text-color: var(--hira-text-dark);
+}
+
+.hero__subtitle {
+  color: var(--hira-text-dark);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+[data-theme='dark'] .hero__subtitle {
+  color: #E8E1ED;
+}
+
+
+/* Buttons */
+.button {
+  transition: all 0.25s ease;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.8rem 2rem;
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--hira-lavender) 0%, #C490F5 100%);
+  border: none;
+  color: white;
+  box-shadow: 0 4px 12px rgba(212, 165, 255, 0.4);
+}
+
+.button--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 165, 255, 0.5);
+  background: linear-gradient(135deg, #C490F5 0%, #B37EE8 100%);
+  text-decoration: none;
+}
+
+.button--secondary {
+  background: transparent;
+  border: 1px solid var(--ifm-color-primary);
+  color: var(--ifm-color-primary-dark);
+}
+
+[data-theme='dark'] .button--secondary {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary-light);
+}
+
+/* Prism Button Variant (Glassmorphic) */
+.button--prism {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--hira-lavender);
+  color: var(--hira-text-dark);
+  border-radius: 50px;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.9rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(212, 165, 255, 0.1);
+}
+
+.button--prism:hover {
+  background: linear-gradient(135deg, var(--hira-lavender) 0%, var(--hira-pink) 100%);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 0 15px rgba(212, 165, 255, 0.6);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+[data-theme='dark'] .button--prism {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--hira-lavender);
+  border-color: var(--hira-lavender);
+}
+
+[data-theme='dark'] .button--prism:hover {
+  background: linear-gradient(135deg, var(--hira-lavender) 0%, var(--hira-pink) 100%);
+  color: #2D2430; /* Dark text on bright gradient */
+}
+
+/* Cards */
+.card {
+  border: 1px solid rgba(0,0,0,0.04);
+  box-shadow: var(--soft-shadow);
+  transition: all 0.3s ease;
+  background: var(--ifm-background-surface-color);
+}
+
+[data-theme='dark'] .card {
+  border: 1px solid rgba(255,255,255,0.05);
+  background: var(--ifm-background-surface-color); /* Deep Slate */
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--elegant-shadow);
+  border-color: var(--ifm-color-primary);
+}
+
+/* Footer */
+.footer {
+  background: var(--hira-cream);
+}
+
+[data-theme='dark'] .footer {
+  background: #201a24; /* Darker Plum */
+}
+
+.footer__title {
+  font-family: 'Playfair Display', serif;
+  color: var(--hira-text-dark);
+}
+
+[data-theme='dark'] .footer__title {
+  color: #F7EBFF;
+}
+
+/* Chat Widget Overrides */
+:root {
+  --chat-widget-primary: var(--ifm-color-primary-dark);
+  --chat-widget-bg: var(--hira-white);
+}
+
+[data-theme='dark'] {
+  --chat-widget-bg: #3A3040;
+}
+
+/* --- MOBILE EXPERIENCE POLISH (MINIMALIST SOLID) --- */
+
+/* 1. Solid Sidebar Overlay */
+.navbar-sidebar {
+  background-color: var(--ifm-navbar-background-color) !important;
+  /* Remove glassmorphism for solid look */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 10000 !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important; /* Fix double-menu issue by masking the off-screen slider */
+  padding-top: 4.5rem;
+  box-shadow: none !important;
+}
+
+[data-theme='dark'] .navbar-sidebar {
+  background-color: #201a24 !important; /* Deep Plum Solid */
+}
+
+[data-theme='light'] .navbar-sidebar {
+  background-color: #FFFAF0 !important; /* Cream Solid */
+}
+
+/* 2. Menu Items Styling */
+.navbar-sidebar__items {
+  /* Remove padding from the track/container to prevent layout breakage */
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+/* Apply padding to the individual panels instead */
+.navbar-sidebar__item {
+  padding: 1rem 1.5rem !important;
+  /* Ensure correct width for sliding and opacity to preventing bleed-through */
+  /* width: 100vw !important; */
+  min-width: 100vw !important;
+  flex-shrink: 0 !important; /* PREVENT SHRINKING */
+  /* use SOLID background, not the navbar variable which has 0.95 opacity */
+  background-color: var(--ifm-background-color) !important;
+  position: relative;
+}
+
+/* Force Stacking Order: Submenu (2nd) must be ABOVE Main Menu (1st) */
+.navbar-sidebar__item:nth-child(1) {
+  z-index: 1;
+}
+.navbar-sidebar__item:nth-child(2) {
+  z-index: 10; /* Higher z-index ensures it covers the main menu completely */
+}
+
+[data-theme='dark'] .navbar-sidebar__item {
+  background-color: #201a24 !important; /* 100% Opaque Deep Plum */
+}
+
+[data-theme='light'] .navbar-sidebar__item {
+  background-color: #FFFAF0 !important; /* 100% Opaque Cream */
+}
+
+/* Ensure the visible menu is styled correctly without forcing ALL menus to show */
+/* Ensure the visible menu is styled correctly without forcing ALL menus to show */
+/* .navbar-sidebar__item {
+  display: block;
+} REMOVED TO FIX DOUBLE MENU GLITCH */
+
+/* --- FIX FOR PHANTOM BUTTONS AND ALIGNMENT --- */
+/* Hide the desktop sidebar collapse/expand button that might bleed into mobile */
+[class*='collapseSidebarButton'],
+[class*='collapsedDocSidebar'],
+button[aria-label='Collapse sidebar'],
+button[aria-label='Expand sidebar'],
+div[class^='sidebarLogo_'] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  opacity: 0 !important;
+}
+
+/* Ensure no left border or margin is reserved for it */
+.theme-doc-sidebar-container {
+  border-right: none !important;
+  margin-left: 0 !important;
+}
+
+/* Clean List Items */
+.menu__list-item {
+  display: block !important;
+  width: 100% !important;
+  border-bottom: 1px solid rgba(150, 150, 150, 0.1);
+  padding-bottom: 0.5rem;
+  margin-left: 0 !important; /* Force left alignment */
+}
+
+.menu__list-item:last-child {
+  border-bottom: none;
+}
+
+/* Minimalist Links */
+.menu__link {
+  color: var(--hira-text-dark) !important;
+  font-family: 'Playfair Display', serif; /* Elegant heading font for links */
+  font-size: 1.5rem; /* Larger, more editorial */
+  font-weight: 600;
+  padding: 0.5rem 0;
+  background: transparent !important; /* No bubbles */
+  transition: color 0.2s ease;
+  opacity: 0;
+  animation: fadeSlideUp 0.5s ease-out forwards;
+}
+
+[data-theme='dark'] .menu__link {
+  color: #E8E1ED !important;
+}
+
+.menu__link:hover,
+.menu__link--active {
+  color: var(--ifm-color-primary) !important;
+  padding-left: 10px; /* Subtle movement */
+}
+
+/* Animation Keyframes */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stagger delays */
+.menu__list-item:nth-child(1) .menu__link { animation-delay: 0.1s; }
+.menu__list-item:nth-child(2) .menu__link { animation-delay: 0.15s; }
+.menu__list-item:nth-child(3) .menu__link { animation-delay: 0.2s; }
+.menu__list-item:nth-child(4) .menu__link { animation-delay: 0.25s; }
+.menu__list-item:nth-child(5) .menu__link { animation-delay: 0.3s; }
+
+/* Back Button Styling (Clean Row) */
+.navbar-sidebar__back {
+  background: rgba(0, 0, 0, 0.03); /* Subtle background */
+  color: var(--hira-text-dark);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 12px;
+  margin: 0 0 1.5rem 0;
+  padding: 0.8rem 1rem;
+  display: block;
+  width: 100%;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+[data-theme='dark'] .navbar-sidebar__back {
+  background: rgba(255, 255, 255, 0.05);
+  color: #E8E1ED;
+}
+
+.navbar-sidebar__back:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] .navbar-sidebar__back:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Hide desktop sidebar collapse button if it appears on mobile */
+.theme-doc-sidebar-toggle {
+  display: none !important;
+}
+
+/* Fix for nested folder structure in Doc Sidebar */
+.menu__list {
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.menu__list .menu__list {
+  padding-left: 1rem; /* Indent sub-items */
+  margin-top: 0.5rem;
+  border-left: 1px solid rgba(150,150,150, 0.2);
+}
