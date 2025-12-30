@@ -4,9 +4,9 @@ from enum import Enum
 from datetime import datetime
 
 class ExperienceLevel(str, Enum):
-    Beginner = "Beginner"
-    Intermediate = "Intermediate"
-    Advanced = "Advanced"
+    Reviewer = "Reviewer"
+    Student = "Student"
+    Researcher = "Researcher"
 
 class SoftwareContext(BaseModel):
     languages: List[str]

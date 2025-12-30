@@ -15,11 +15,18 @@ def extract_content(url: str) -> Optional[dict]:
         if downloaded is None:
             print(f"Failed to fetch {url} with trafilatura. Trying curl fallback...")
             curl_content = fetch_with_curl(url)
+
+            # If clean URL failed, try appending .html (Vercel static handling)
+            if not curl_content and not url.endswith(".html"):
+                html_url = f"{url}.html"
+                print(f"Curl failed for clean URL. Trying {html_url}...")
+                curl_content = fetch_with_curl(html_url)
+
             if curl_content:
                 # trafilatura.extract accepts bytes or str
                 downloaded = curl_content
             else:
-                print(f"Failed to fetch {url} with curl.")
+                print(f"Failed to fetch {url} (and .html variant) with curl.")
                 return None
 
         # Extract as JSON string to get metadata reliably
